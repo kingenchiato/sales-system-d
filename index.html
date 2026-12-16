@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#161310">
+  <meta name="description" content="イラストと動画の依頼を、締切・手数料・収支までひとつにまとめる個人用の仕事帳です。">
+  <meta property="og:title" content="私の仕事帳（試作品）">
+  <meta property="og:description" content="案件、締切、手数料を引いた売上、サイトごとの収支を、ひとつの帳面で扱う試作品です。">
+  <meta property="og:image" content="assets/fv-portrait.jpg">
+  <title>私の仕事帳 — 試作品</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%23161310' width='64' height='64'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' fill='%23F3EBDF' font-family='serif'%3E%E5%B8%B3%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="loader" role="dialog" aria-label="帳面を開いています">
+    <button type="button" class="skip" data-act="skip">スキップ</button>
+    <div class="loader-inner">
+      <div class="seal" aria-hidden="true">帳</div>
+      <p class="loader-name">私の仕事帳</p>
+      <p class="loader-seq"><span>案件</span><span>締切</span><span>入金</span></p>
+      <p class="loader-final">ひとつに、まとめる。</p>
+    </div>
+    <div class="loader-bar" aria-hidden="true"><i></i></div>
+  </div>
+
+  <section id="fv" aria-label="表紙">
+    <div class="fv-copy">
+      <p class="spine">個人の仕事を、一冊に</p>
+      <div class="fv-main">
+        <p class="fv-kicker">イラストと動画の、個人の仕事帳</p>
+        <h1>案件も、<br>締切も、<br>入金も<span>。</span></h1>
+        <p class="fv-lead">依頼、タスクの日付、手数料を引いた売上、終わった仕事。いま別々に付けているものを、この帳面ひとつにします。</p>
+        <ul class="fv-facts">
+          <li>iPhoneだけ</li>
+          <li>買い切り</li>
+          <li>月額なし</li>
+        </ul>
+        <div class="fv-samples">
+          <p class="slip"><em>明日</em><span>佐藤様　イラスト / ラフ</span></p>
+          <p class="cover-ticket"><em>ココナラ</em><span>1,000円</span><b>手取り 780円</b></p>
+          <p class="plain">サイトごとにも、月の合計も。</p>
+        </div>
+        <button type="button" class="enter" data-act="enter">帳面を開く</button>
+        <p class="fv-note">操作できる試作品です。中の名前と金額は見本で、その場で変えられます。</p>
+      </div>
+    </div>
+    <figure class="fv-photo">
+      <img src="assets/fv-portrait.jpg" width="864" height="1152" alt="私の仕事帳の表紙写真" fetchpriority="high">
+      <figcaption>写真は表紙のイメージです</figcaption>
+    </figure>
+  </section>
+
+  <div id="app">
+    <nav class="side" aria-label="帳面のメニュー">
+      <div class="brand only-wide">
+        <span class="seal sm" aria-hidden="true">帳</span>
+        <div>
+          <strong>私の仕事帳</strong>
+          <small>試作品</small>
+        </div>
+      </div>
+      <div class="nav-list">
+        <button type="button" data-act="nav" data-nav="today">今日</button>
+        <button type="button" data-act="nav" data-nav="deadlines">締切</button>
+        <button type="button" data-act="nav" data-nav="calendar">暦</button>
+        <button type="button" data-act="nav" data-nav="jobs">案件</button>
+        <button type="button" data-act="nav" data-nav="money">収支</button>
+        <button type="button" class="only-wide" data-act="nav" data-nav="docs">書類</button>
+        <button type="button" class="only-wide" data-act="nav" data-nav="settings">設定</button>
+      </div>
+      <p class="side-foot only-wide">データはこの端末の中<br>月額の利用料なし</p>
+    </nav>
+    <main id="main" data-theme="today">
+      <header class="top">
+        <div>
+          <p id="kicker" class="kicker">今日</p>
+          <h1 id="page-title">今日の帳面</h1>
+          <p id="page-lead" class="lead">締切と、入金したかどうかが分かります。</p>
+        </div>
+        <div class="top-actions">
+          <button type="button" data-act="nav" data-nav="docs">書類</button>
+          <button type="button" data-act="nav" data-nav="settings">設定</button>
+        </div>
+      </header>
+      <div id="view"></div>
+    </main>
+  </div>
+
+  <div id="sheet"></div>
+  <div id="toast" role="status" hidden></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
